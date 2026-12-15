@@ -13,14 +13,14 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun RetryErrorContent(
     errorMessage: String,
-    onRetry: () -> Unit
+    onRetry: () -> Unit,
 ) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             modifier = Modifier.padding(16.dp),
             text = errorMessage,
             fontSize = 16.sp,
-            color = Color.Red
+            color = Color.White
         )
 
         TryAgainButton(onRetry)

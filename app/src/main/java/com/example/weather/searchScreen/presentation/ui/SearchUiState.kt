@@ -5,6 +5,7 @@ data class SearchUiState(
     val data: List<SearchUiData>? = emptyList(),
     val isOffline: Boolean = false,
     val isError: Boolean = false,
+    val saveLocationError: String? = null,
     val errorMessage: String = "Something went error."
 )
 

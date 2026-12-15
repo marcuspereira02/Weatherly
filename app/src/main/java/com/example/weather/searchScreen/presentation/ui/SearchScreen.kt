@@ -36,6 +36,10 @@ import kotlin.collections.orEmpty
 import android.net.Uri
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import com.example.weather.components.RetryErrorContent
 
 @Composable
@@ -45,71 +49,93 @@ fun SearchScreen(
 ) {
     val locationFound by viewModel.uiLocation.collectAsState()
 
+    val snackbarHostState = remember { SnackbarHostState() }
+
     var query by rememberSaveable {
         mutableStateOf("")
     }
 
-    Column(modifier = Modifier.fillMaxSize()) {
-        SearchScreenContent(
-            onBackClick = { navController.popBackStack() },
-            query = query,
-            onValueChange = { newQuery ->
-                query = newQuery
-                viewModel.fetchListLocation(newQuery)
-            },
-            onSearchClicked = {}
-        )
+    LaunchedEffect(
+        locationFound.saveLocationError
+    ) {
+        locationFound.saveLocationError?.let { message ->
+            snackbarHostState.showSnackbar(message)
+            viewModel.clearSaveLocationError()
+        }
+    }
 
-        when {
-            locationFound.isLoading -> {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 16.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    CircularProgressIndicator()
-                }
-            }
+    Box(modifier = Modifier.fillMaxSize()) {
 
+        Column(modifier = Modifier.fillMaxSize()) {
+            SearchScreenContent(
+                onBackClick = { navController.popBackStack() },
+                query = query,
+                onValueChange = { newQuery ->
+                    query = newQuery
+                    viewModel.fetchListLocation(newQuery)
+                },
+                onSearchClicked = {}
+            )
 
-            locationFound.isError -> {
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    RetryErrorContent(
-                        locationFound.errorMessage
+            when {
+                locationFound.isLoading -> {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 16.dp),
+                        contentAlignment = Alignment.Center
                     ) {
-                        viewModel.tryAgain()
+                        CircularProgressIndicator()
                     }
                 }
 
-            }
 
+                locationFound.isError -> {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        RetryErrorContent(
+                            locationFound.errorMessage
+                        ) {
+                            viewModel.tryAgain()
+                        }
+                    }
+                }
 
-            else -> {
+                else -> {
+                    LazyColumn {
+                        items(locationFound.data.orEmpty()) { location ->
+                            val timezone = Uri.encode(location.timezone)
+                            val cityName = Uri.encode("${location.name}, ${location.country}")
 
-                LazyColumn {
-                    items(locationFound.data.orEmpty()) { location ->
-
-                        ResultList(
-                            location = location,
-                            onClick = {
-                                navController.navigate(
-                                    "weatherScreen/${location.latitude}/${location.longitude}/${
-                                        Uri.encode(
-                                            location.timezone
-                                        )
-                                    }"
-                                )
-                            }
-                        )
+                            ResultList(
+                                location = location,
+                                onClick = {
+                                    viewModel.saveLocation(
+                                        location,
+                                        onSuccess = {
+                                            navController.navigate(
+                                                "weatherScreen/${location.latitude}/${location.longitude}/$timezone/$cityName"
+                                            ) {
+                                                popUpTo("weatherScreen/{latitude}/{longitude}/{timezone}/{cityName}") {
+                                                    inclusive = true
+                                                }
+                                            }
+                                        }
+                                    )
+                                }
+                            )
+                        }
                     }
                 }
             }
         }
 
+        SnackbarHost(
+            hostState = snackbarHostState,
+            modifier = Modifier.align(Alignment.BottomCenter)
+        )
     }
 }
 
@@ -120,7 +146,6 @@ private fun SearchScreenContent(
     onValueChange: (String) -> Unit,
     onSearchClicked: () -> Unit,
 ) {
-
     Column {
         HeaderScreen(onBackClick = onBackClick)
 
@@ -134,7 +159,6 @@ private fun SearchScreenContent(
             }
         )
     }
-
 }
 
 @Composable
@@ -178,7 +202,6 @@ private fun SearchSession(
     onValueChange: (String) -> Unit,
     onSearchClicked: (String) -> Unit
 ) {
-
     ERSearchBar(
         query,
         placeHolder = "Find the location you want",
@@ -189,7 +212,6 @@ private fun SearchSession(
 
 @Composable
 private fun ResultList(location: SearchUiData, onClick: () -> Unit) {
-
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -206,5 +228,4 @@ private fun ResultList(location: SearchUiData, onClick: () -> Unit) {
             fontSize = 14.sp
         )
     }
-
 }

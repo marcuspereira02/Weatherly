@@ -4,7 +4,7 @@ import com.example.weather.common.data.remote.search.SearchRemoteDataSource
 import com.example.weather.common.model.Location
 
 class SearchRepository(
-    private val remote: SearchRemoteDataSource
+    private val remote: SearchRemoteDataSource,
 ) {
     suspend fun getSearchList(name: String): Result<List<Location>?> {
         return try {
@@ -13,7 +13,7 @@ class SearchRepository(
                 val locationRemote = result.getOrNull()
                 Result.success(locationRemote)
             } else {
-                 result
+                result
             }
         } catch (ex: Exception) {
             ex.printStackTrace()

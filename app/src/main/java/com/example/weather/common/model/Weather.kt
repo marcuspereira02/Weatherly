@@ -15,7 +15,8 @@ data class CurrentWeather(
     val relativeHumidity: Int,
     val weatherCode: Int,
     val windSpeed: Double,
-    val precipitation: Double
+    val precipitation: Double,
+    val isDay : Boolean
 )
 
 data class HourlyForecast(
@@ -30,6 +31,8 @@ data class DailyForecast(
     val temperatureMax: List<Double>,
     val temperatureMin: List<Double>,
     val weatherCode : List<Int>,
-    val precipitationProbabilityMax: List<Int>
+    val precipitationProbabilityMax: List<Int>,
+    val sunrise : List<String>,
+    val sunset : List<String>
 )
 

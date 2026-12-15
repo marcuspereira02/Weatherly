@@ -11,20 +11,6 @@ data class WeatherResponseDto(
     val daily: DailyWeatherDto
 )
 
-data class CurrentWeatherDto(
-    @SerializedName("temperature_2m")
-    val temperature: Double,
-    @SerializedName("apparent_temperature")
-    val apparentTemperature: Double,
-    @SerializedName("relative_humidity_2m")
-    val relativeHumidity: Int,
-    @SerializedName("weather_code")
-    val weatherCode: Int,
-    @SerializedName("wind_speed_10m")
-    val windSpeed: Double,
-    val precipitation: Double
-)
-
 data class HourlyWeatherDto(
     val time: List<String>,
     @SerializedName("temperature_2m")
@@ -44,5 +30,23 @@ data class DailyWeatherDto(
     @SerializedName("weather_code")
     val weatherCode : List<Int>,
     @SerializedName("precipitation_probability_max")
-    val precipitationProbabilityMax: List<Int>
+    val precipitationProbabilityMax: List<Int>,
+    val sunrise : List<String>,
+    val sunset : List<String>
+)
+
+data class CurrentWeatherDto(
+    @SerializedName("temperature_2m")
+    val temperature: Double,
+    @SerializedName("apparent_temperature")
+    val apparentTemperature: Double,
+    @SerializedName("relative_humidity_2m")
+    val relativeHumidity: Int,
+    @SerializedName("weather_code")
+    val weatherCode: Int,
+    @SerializedName("wind_speed_10m")
+    val windSpeed: Double,
+    val precipitation: Double,
+    @SerializedName("is_day")
+    val isDay : Int
 )

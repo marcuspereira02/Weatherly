@@ -6,7 +6,6 @@ import retrofit2.http.GET
 import retrofit2.http.Query
 
 interface GeocodingService {
-
     @GET("v1/search")
     suspend fun getListResult(
         @Query("name") name : String

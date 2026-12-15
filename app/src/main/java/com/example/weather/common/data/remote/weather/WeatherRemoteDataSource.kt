@@ -29,7 +29,8 @@ class WeatherRemoteDataSource (
                             relativeHumidity = weather.current.relativeHumidity,
                             weatherCode = weather.current.weatherCode,
                             windSpeed = weather.current.windSpeed,
-                            precipitation = weather.current.precipitation
+                            precipitation = weather.current.precipitation,
+                            isDay = weather.current.isDay == 1
                         ),
                         hourly = HourlyForecast(
                             time = weather.hourly.time,
@@ -42,9 +43,10 @@ class WeatherRemoteDataSource (
                             temperatureMax = weather.daily.temperatureMax,
                             temperatureMin = weather.daily.temperatureMin,
                             weatherCode = weather.daily.weatherCode,
-                            precipitationProbabilityMax = weather.daily.precipitationProbabilityMax
+                            precipitationProbabilityMax = weather.daily.precipitationProbabilityMax,
+                            sunrise = weather.daily.sunrise,
+                            sunset = weather.daily.sunset
                         )
-
                     )
                     Result.success(weatherData)
                 } else{

@@ -20,17 +20,17 @@ import androidx.compose.ui.text.font.FontWeight
 
 @Composable
 fun TryAgainButton(
-    onRetry: () -> Unit
+    onRetry: () -> Unit,
 ) {
     OutlinedButton(
         onClick = onRetry,
         shape = RoundedCornerShape(12.dp),
         border = BorderStroke(
-            width = 1.dp,
-            color = Color(0xFFE53935)
+            width = 2.dp,
+            color = Color.White
         ),
         colors = ButtonDefaults.outlinedButtonColors(
-            contentColor = Color(0xFFe53935)
+            contentColor = Color.White
         ),
         contentPadding = PaddingValues(
             horizontal = 20.dp,

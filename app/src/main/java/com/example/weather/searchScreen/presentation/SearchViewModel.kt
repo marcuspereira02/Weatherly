@@ -1,12 +1,14 @@
 package com.example.weather.searchScreen.presentation
 
-import android.app.Application
+import android.util.Log
+import androidx.datastore.core.IOException
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.example.weather.WeatherlyApplication
+import com.example.weather.common.data.LocationRepository
 import com.example.weather.searchScreen.data.SearchRepository
 import com.example.weather.searchScreen.presentation.ui.SearchUiData
 import com.example.weather.searchScreen.presentation.ui.SearchUiState
@@ -14,11 +16,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.net.UnknownHostException
 
 class SearchViewModel(
-    private val repository: SearchRepository
+    private val repository: SearchRepository,
+    private val locationRepository: LocationRepository
 ) : ViewModel() {
 
     private val _uiLocation = MutableStateFlow(SearchUiState())
@@ -67,14 +71,50 @@ class SearchViewModel(
         fetchListLocation(lastQuery)
     }
 
+    fun saveLocation(
+        location: SearchUiData,
+        onSuccess: () -> Unit
+    ) {
+        viewModelScope.launch {
+            try {
+                val cityName = "${location.name}, ${location.country}"
+
+                locationRepository.saveLocation(
+                    latitude = location.latitude,
+                    longitude = location.longitude,
+                    timezone = location.timezone,
+                    cityName = cityName
+                )
+            } catch (ex: IOException) {
+                Log.e("SearchViewModel", "Failed to save location", ex)
+                _uiLocation.update {
+                    it.copy(
+                        saveLocationError = "Unable to save location. Please try again."
+                    )
+                }
+                return@launch
+            }
+            onSuccess()
+        }
+    }
+
+    fun clearSaveLocationError() {
+        _uiLocation.update {
+            it.copy(saveLocationError = null)
+        }
+    }
 
     companion object {
         val Factory: ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
-            override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
-                val application = checkNotNull(extras[APPLICATION_KEY])
+            override fun <T : ViewModel> create(
+                modelClass: Class<T>,
+                extras: CreationExtras
+            ): T {
+                val application = checkNotNull(extras[APPLICATION_KEY]) as WeatherlyApplication
                 return SearchViewModel(
-                    repository = (application as WeatherlyApplication).searchRepository
+                    repository = application.searchRepository,
+                    locationRepository = application.locationRepository
                 ) as T
             }
         }
