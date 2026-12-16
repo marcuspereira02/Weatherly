@@ -5,8 +5,8 @@ import com.example.weather.common.model.Location
 
 class SearchRemoteDataSource(
     private val service: GeocodingService,
-) {
-    suspend fun getLocationResults(name: String): Result<List<Location>?> {
+) : RemoteSearchDataSource {
+    override suspend fun getLocationResults(name: String): Result<List<Location>?> {
         return try {
             val response = service.getListResult(name)
             if (response.isSuccessful) {
@@ -25,7 +25,6 @@ class SearchRemoteDataSource(
             } else {
                 Result.failure(NetworkErrorException(response.message()))
             }
-
         } catch (ex: Exception) {
             ex.printStackTrace()
             Result.failure(ex)
