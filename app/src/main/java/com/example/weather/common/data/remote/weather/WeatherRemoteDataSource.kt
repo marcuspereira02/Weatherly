@@ -8,8 +8,8 @@ import com.example.weather.common.model.Weather
 
 class WeatherRemoteDataSource (
     private val service: WeatherService
-){
-    suspend fun getWeatherResult(
+): RemoteWeatherDataSource{
+   override suspend fun getWeatherResult(
         latitude: Double,
         longitude: Double,
         timezone: String
