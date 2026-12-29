@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.AP
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.example.weather.WeatherlyApplication
-import com.example.weather.common.data.LocationRepository
+import com.example.weather.common.data.LocationRepositoryImpl
 import com.example.weather.common.presentation.model.StartupUiState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class StartupViewModel(
-    private val locationRepository: LocationRepository
+    private val locationRepository: LocationRepositoryImpl
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(StartupUiState())

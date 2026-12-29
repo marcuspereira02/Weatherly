@@ -1,19 +1,17 @@
-package com.example.weather.search
+package com.example.weather.search.repository
 
 import com.example.weather.common.model.Location
-import com.example.weather.searchScreen.data.SearchRepository
-import junit.framework.TestCase.assertEquals
-import junit.framework.TestCase.assertTrue
+import com.example.weather.searchScreen.data.SearchRepositoryImpl
+import junit.framework.TestCase
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import java.net.UnknownHostException
-import kotlin.collections.emptyList
 
 class SearchRepositoryTest {
     private val remote = FakeSearchRemoteDataSource()
 
     private val underTest by lazy {
-        SearchRepository(remote)
+        SearchRepositoryImpl(remote)
     }
 
     private val locationList = listOf(
@@ -36,7 +34,7 @@ class SearchRepositoryTest {
             val result = underTest.getSearchList("name1")
             val expected = Result.success(locationList)
 
-            assertEquals(expected, result)
+            TestCase.assertEquals(expected, result)
         }
     }
 
@@ -48,7 +46,7 @@ class SearchRepositoryTest {
             val result = underTest.getSearchList("Non-existent City")
             val expected = Result.success<List<Location>?>(emptyList())
 
-            assertEquals(
+            TestCase.assertEquals(
                 expected, result
             )
         }
@@ -62,7 +60,7 @@ class SearchRepositoryTest {
             val result = underTest.getSearchList("")
             val expected = Result.success(null)
 
-            assertEquals(
+            TestCase.assertEquals(
                 expected, result
             )
         }
@@ -78,7 +76,7 @@ class SearchRepositoryTest {
 
             val expected = Result.failure<List<Location>?>(ex)
 
-            assertEquals(
+            TestCase.assertEquals(
                 expected, result
             )
         }
@@ -91,8 +89,8 @@ class SearchRepositoryTest {
 
             val result = underTest.getSearchList("")
 
-            assertTrue(result.isFailure)
-            assertTrue(result.exceptionOrNull() is IllegalStateException)
+            TestCase.assertTrue(result.isFailure)
+            TestCase.assertTrue(result.exceptionOrNull() is IllegalStateException)
         }
     }
 

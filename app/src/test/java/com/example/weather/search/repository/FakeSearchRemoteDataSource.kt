@@ -1,4 +1,4 @@
-package com.example.weather.search
+package com.example.weather.search.repository
 
 import com.example.weather.common.data.remote.search.RemoteSearchDataSource
 import com.example.weather.common.model.Location

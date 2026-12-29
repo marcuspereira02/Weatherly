@@ -31,7 +31,6 @@ class SearchViewModel(
     private var lastQuery = ""
 
     fun fetchListLocation(nameLocation: String) {
-
         lastQuery = nameLocation
 
         viewModelScope.launch(Dispatchers.IO) {
