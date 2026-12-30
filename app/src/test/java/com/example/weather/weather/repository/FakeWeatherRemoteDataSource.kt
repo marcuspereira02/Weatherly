@@ -1,4 +1,4 @@
-package com.example.weather.weather
+package com.example.weather.weather.repository
 
 import com.example.weather.common.data.remote.weather.RemoteWeatherDataSource
 import com.example.weather.common.model.Weather

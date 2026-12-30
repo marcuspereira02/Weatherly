@@ -25,7 +25,6 @@ import java.net.UnknownHostException
 class WeatherViewModel(
     private val repository: WeatherRepository
 ) : ViewModel() {
-
     private val _uiState = MutableStateFlow(WeatherUiState())
     val uiState: StateFlow<WeatherUiState> = _uiState
 
@@ -38,7 +37,6 @@ class WeatherViewModel(
             _uiState.value = WeatherUiState(isLoading = true)
             repository.getWeather(latitude, longitude, timezone)
                 .onSuccess { weather ->
-
                     _uiState.value = WeatherUiState(
                         data = WeatherUi(
                             latitude = weather.latitude,
@@ -62,9 +60,7 @@ class WeatherViewModel(
                         isError = true,
                         errorMessage = message
                     )
-
                 }
-
         }
     }
 
@@ -99,7 +95,6 @@ class WeatherViewModel(
                 precipitationProbability = weather.precipitationProbability[index]
             )
         }
-
     }
 
     private fun converterDaily(weather: DailyForecast): List<DailyForecastUi> {
@@ -129,4 +124,3 @@ class WeatherViewModel(
         }
     }
 }
-

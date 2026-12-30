@@ -1,9 +1,9 @@
-package com.example.weather.weather
+package com.example.weather.weather.repository
 
 import com.example.weather.common.model.Weather
 import com.example.weather.weather.model.fakeWeather
-import com.example.weather.weatherScreen.data.WeatherRepository
-import junit.framework.TestCase.assertEquals
+import com.example.weather.weatherScreen.data.WeatherRepositoryImpl
+import junit.framework.TestCase
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import java.net.UnknownHostException
@@ -12,7 +12,7 @@ class WeatherRepositoryTest {
     private val remote = FakeWeatherRemoteDataSource()
 
     private val underTest by lazy {
-        WeatherRepository(remote)
+        WeatherRepositoryImpl(remote)
     }
 
     @Test
@@ -28,7 +28,7 @@ class WeatherRepositoryTest {
 
             val expected = Result.success(weather)
 
-            assertEquals(expected, result)
+            TestCase.assertEquals(expected, result)
         }
     }
 
@@ -45,7 +45,7 @@ class WeatherRepositoryTest {
 
             val expected = Result.failure<Weather>(exception)
 
-            assertEquals(expected, result)
+            TestCase.assertEquals(expected, result)
         }
     }
 
@@ -58,9 +58,9 @@ class WeatherRepositoryTest {
 
             underTest.getWeather(latitude, longitude, timezone)
 
-            assertEquals(latitude,remote.receivedLatitude)
-            assertEquals(longitude,remote.receivedLongitude)
-            assertEquals(timezone, remote.receivedTimezone)
+            TestCase.assertEquals(latitude, remote.receivedLatitude)
+            TestCase.assertEquals(longitude, remote.receivedLongitude)
+            TestCase.assertEquals(timezone, remote.receivedTimezone)
         }
     }
 }

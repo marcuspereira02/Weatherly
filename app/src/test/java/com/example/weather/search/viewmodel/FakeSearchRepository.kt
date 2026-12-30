@@ -11,6 +11,7 @@ class FakeSearchRepository : SearchRepository {
     override suspend fun getSearchList(name: String): Result<List<Location>?> {
         lastQuery = name
         callCount++
+        
         return list
     }
 }

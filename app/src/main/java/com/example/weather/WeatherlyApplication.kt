@@ -10,7 +10,7 @@ import com.example.weather.common.data.remote.weather.WeatherRemoteDataSource
 import com.example.weather.common.data.remote.weather.WeatherRetrofitClient
 import com.example.weather.common.data.remote.weather.WeatherService
 import com.example.weather.searchScreen.data.SearchRepositoryImpl
-import com.example.weather.weatherScreen.data.WeatherRepository
+import com.example.weather.weatherScreen.data.WeatherRepositoryImpl
 
 class WeatherlyApplication : Application() {
 
@@ -43,6 +43,6 @@ class WeatherlyApplication : Application() {
     }
 
     val weatherRepository by lazy {
-        WeatherRepository(weatherRemoteDataSource)
+        WeatherRepositoryImpl(weatherRemoteDataSource)
     }
 }

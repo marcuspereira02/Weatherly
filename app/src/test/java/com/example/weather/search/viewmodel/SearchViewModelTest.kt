@@ -222,7 +222,6 @@ class SearchViewModelTest {
 
             advanceUntilIdle()
 
-
             assertEquals(
                 "Unable to save location. Please try again.",
                 underTest.uiLocation.value.saveLocationError
