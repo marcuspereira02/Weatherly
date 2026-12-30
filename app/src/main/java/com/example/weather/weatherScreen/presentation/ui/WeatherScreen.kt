@@ -196,12 +196,20 @@ private fun WeatherScreenContent(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text(
-                        text = "${weather.current.temperature.roundToInt()}°",
-                        fontSize = 100.sp,
-                        fontWeight = FontWeight.Bold
-                    )
 
+                    Row(verticalAlignment = Alignment.Top) {
+                        Text(
+                            text = "${weather.current.temperature.roundToInt()}",
+                            fontSize = 96.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = "°C",
+                            modifier = Modifier.padding(top = 12.dp),
+                            fontSize = 40.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                     Image(
                         painter = painterResource(weatherIcon(weather.current.weatherCode)),
                         contentDescription = "Weather Icon",
